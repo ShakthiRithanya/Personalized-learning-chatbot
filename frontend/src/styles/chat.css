@@ -1,0 +1,324 @@
+/* Chat Styles */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--neutral-50);
+}
+
+.chat-header {
+    background: white;
+    border-bottom: 1px solid var(--neutral-200);
+    padding: var(--space-lg) var(--space-xl);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.topic-info {
+    flex: 1;
+}
+
+.topic-info h1 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-xs);
+}
+
+.topic-info p {
+    color: var(--neutral-600);
+    margin-bottom: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-xl);
+}
+
+.messages-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.empty-chat {
+    text-align: center;
+    padding: var(--space-3xl);
+}
+
+.empty-chat .empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-lg);
+}
+
+.empty-chat h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-md);
+}
+
+.empty-chat p {
+    font-size: var(--font-size-lg);
+    color: var(--neutral-600);
+    margin-bottom: var(--space-2xl);
+}
+
+.starter-questions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.starter-btn {
+    padding: var(--space-md) var(--space-lg);
+    background: white;
+    border: 2px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: left;
+}
+
+.starter-btn:hover {
+    border-color: var(--primary-500);
+    background: hsla(250, 70%, 60%, 0.05);
+    transform: translateX(4px);
+}
+
+.message {
+    display: flex;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.message.user .message-avatar {
+    background: var(--neutral-200);
+    color: var(--neutral-700);
+}
+
+.message.assistant .message-avatar {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.message-content {
+    flex: 1;
+    max-width: 100%;
+}
+
+.message-text {
+    background: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    line-height: 1.7;
+}
+
+.message.user .message-text {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.message-text p {
+    margin-bottom: var(--space-md);
+}
+
+.message-text p:last-child {
+    margin-bottom: 0;
+}
+
+.message-text code {
+    background: var(--neutral-100);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.message.user .message-text code {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.message-sources {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: var(--neutral-100);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--primary-500);
+}
+
+.message-sources h4 {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--neutral-600);
+    margin-bottom: var(--space-sm);
+}
+
+.source-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--neutral-700);
+}
+
+.source-item svg {
+    color: var(--primary-500);
+    flex-shrink: 0;
+}
+
+.similarity-score {
+    margin-left: var(--space-sm);
+    padding: 2px 8px;
+    background: var(--primary-500);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.follow-up-questions {
+    margin-top: var(--space-md);
+}
+
+.follow-up-questions h4 {
+    font-size: var(--font-size-sm);
+    color: var(--neutral-600);
+    margin-bottom: var(--space-sm);
+}
+
+.follow-up-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm);
+    background: white;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.follow-up-btn:hover {
+    border-color: var(--primary-500);
+    background: hsla(250, 70%, 60%, 0.05);
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 6px;
+    padding: var(--space-md);
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--neutral-400);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+.chat-input-container {
+    background: white;
+    border-top: 1px solid var(--neutral-200);
+    padding: var(--space-lg) var(--space-xl);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.chat-input-form {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: var(--space-md);
+}
+
+.chat-input {
+    flex: 1;
+    padding: var(--space-md) var(--space-lg);
+    border: 2px solid var(--neutral-200);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    transition: all var(--transition-base);
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(126, 87, 255, 0.1);
+}
+
+.chat-input:disabled {
+    background: var(--neutral-100);
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .messages-container {
+        padding: var(--space-md);
+    }
+
+    .message {
+        gap: var(--space-md);
+    }
+
+    .message-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .chat-input-container {
+        padding: var(--space-md);
+    }
+}
